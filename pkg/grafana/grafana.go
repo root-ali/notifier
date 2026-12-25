@@ -71,9 +71,9 @@ func GrafanaAlert(grb GrafanaResponseBody) error {
 			}
 		}
 		if alert.AlertLabels.Method == "sms" {
-			err = sender.KavenegarSMSSender(alertReceptor, alertMessage)
+			err = sender.SMSSender(alertReceptor, alertMessage)
 			if err != nil {
-				fmt.Printf("Kavenegar error is %v\n", err)
+				fmt.Printf("SMS error is %v\n", err)
 			}
 		}
 		if alert.AlertLabels.Method == "call" {

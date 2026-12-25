@@ -51,9 +51,9 @@ func AlertManagerReq(grb AlertManagerRequestBody) error {
 			sender.NtfySender(alert.AlertLabels.NtfyUrl, alertMessage)
 		}
 		if alert.AlertLabels.Method == "sms" {
-			err = sender.KavenegarSMSSender(alertReceptor, alertMessage)
+			err = sender.SMSSender(alertReceptor, alertMessage)
 			if err != nil {
-				fmt.Printf("Kavenegar error is %v\n", err)
+				fmt.Printf("SMS error is %v\n", err)
 			}
 		}
 		if alert.AlertLabels.Method == "call" {
