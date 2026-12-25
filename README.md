@@ -2,7 +2,7 @@
 
 ## What does this project do:
 
-the aim of this project is to send alarm notification from grafana alert manager via kavenegar api.
+the aim of this project is to send alarm notification from grafana alert manager via kavenegar api or farazsms api.
 
 ## state:
 
@@ -18,6 +18,14 @@ docker image build -t notifier .
 docker run -d -e ADMIN_PASS=${admin_pass} -e KAVENEGAR_API_KEY=${kavenevgar_api_key} notifier
 
 ```
+
+SMS provider defaults to kavenegar. To send sms with Faraz SMS set `SMS_PROVIDER=farazsms` and the Faraz SMS environment variables:
+
+```bash
+docker run -d -e ADMIN_PASS=${admin_pass} -e SMS_PROVIDER=farazsms -e FARAZSMS_API_KEY=${farazsms_api_key} -e FARAZSMS_LINE_NUMBER=${farazsms_line_number} notifier
+```
+
+Faraz SMS uses the official REST API at `https://api.farazsms.com` with the `Api-Key` header.
 
 for test the project you can use this example
 
